@@ -1,0 +1,86 @@
+name: SONORA Android Debug APK
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - '.github/actions/prepare-ci-gradle/**'
+      - '.github/workflows/build-sonora-android-debug.yml'
+      - 'androidApp/**'
+      - 'build.gradle.kts'
+      - 'gradle/**'
+      - 'gradle.properties'
+      - 'opusDecoder/**'
+      - 'settings.gradle.kts'
+      - 'shared/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonora-android-debug-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build installable debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out SONORA and initialize submodules
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Set up Java 25 and Gradle
+        uses: ./.github/actions/prepare-ci-gradle
+        with:
+          cache-scope: sonora-android-debug
+          persist-configuration-cache: 'false'
+
+      - name: Set up Android command-line tools
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          accept-android-sdk-licenses: true
+          packages: ''
+
+      - name: Install Android SDK, NDK and CMake
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --sdk_root="$ANDROID_HOME" --licenses < <(yes)
+          sdkmanager --sdk_root="$ANDROID_HOME" --install \
+            "platform-tools" \
+            "platforms;android-37.2" \
+            "ndk;30.0.16248370" \
+            "cmake;4.1.2" < <(yes)
+
+      - name: Assemble standard debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew :androidApp:assembleStandardDebug \
+            --no-daemon \
+            --max-workers="$(nproc)" \
+            --stacktrace
+
+      - name: Collect and name SONORA APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          app_version="$(sed -n 's/^appVersion=//p' gradle.properties | head -n 1)"
+          test -n "$app_version"
+          python3 scripts/collect_android_apks.py \
+            androidApp/build/outputs/apk/standard/debug \
+            dist "$app_version" debug
+          mv "dist/metrolist-android-${app_version}-debug.apk" dist/SONORA-Android-Debug.apk
+
+      - name: Upload SONORA Android debug APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: SONORA-Android-Debug
+          path: dist/SONORA-Android-Debug.apk
+          if-no-files-found: error
+          retention-days: 30
