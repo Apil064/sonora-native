@@ -833,7 +833,7 @@ compose.desktop {
                 "mac" -> targetFormats(TargetFormat.Dmg)
                 else -> targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.AppImage)
             }
-            packageName = "Metrolist"
+            packageName = "SONORA"
             val versionMatch =
                 Regex("""^(\d+)\.(\d+)\.(\d+)(?:-[A-Za-z0-9][A-Za-z0-9._-]*)?(?:\+[0-9A-Za-z.-]+)?$""")
                     .matchEntire(appVersion)
@@ -858,9 +858,9 @@ compose.desktop {
                 } else {
                     versionComponents.joinToString(".")
                 }
-            description = "Metrolist"
-            copyright = "© 2026 Metrolist"
-            vendor = "MetrolistGroup"
+            description = "SONORA music player, based on Metrolist"
+            copyright = "© 2026 SONORA contributors; based on Metrolist"
+            vendor = "SONORA"
 
             appResourcesRootDir.set(nativeResourcesDir)
 
@@ -886,14 +886,14 @@ compose.desktop {
                 jvmArgs += listOf("-Djava.locale.providers=CLDR,SPI", "-Dwebkit.disable.dmabuf.renderer=1")
             }
             macOS {
-                bundleID = "com.metrolist.desktop"
+                bundleID = "app.sonora.desktop"
                 // Bytedeco's FFmpeg dylibs are built for macOS 15; older systems fail to load them at playback.
                 minimumSystemVersion = "15.0"
                 infoPlist {
                     extraKeysRawXml =
                         """
                         <key>NSLocalNetworkUsageDescription</key>
-                        <string>Metrolist uses the local network to find and control casting devices.</string>
+                        <string>SONORA uses the local network to find and control casting devices.</string>
                         <key>NSBonjourServices</key>
                         <array>
                             <string>_fcast._tcp</string>
@@ -903,9 +903,10 @@ compose.desktop {
                         <array>
                             <dict>
                                 <key>CFBundleURLName</key>
-                                <string>Metrolist URL</string>
+                                <string>SONORA URL</string>
                                 <key>CFBundleURLSchemes</key>
                                 <array>
+                                    <string>sonora</string>
                                     <string>metrolist</string>
                                     <string>metrolist-auth</string>
                                 </array>
@@ -915,7 +916,7 @@ compose.desktop {
                 }
                 iconFile.set(project.file("src/desktopMain/resources/logo.icns"))
                 dmgPackageVersion = packageVersion
-                dockName = "Metrolist"
+                dockName = "SONORA"
             }
         }
     }

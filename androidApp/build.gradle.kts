@@ -272,7 +272,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.metrolist.music"
+        applicationId = "app.sonora.music"
         minSdk = 24
         targetSdk = 37
         versionCode = 157

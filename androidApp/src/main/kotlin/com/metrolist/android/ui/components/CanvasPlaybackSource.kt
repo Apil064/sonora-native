@@ -1,3 +1,4 @@
+/* Modified by SONORA contributors (2026); upstream copyright and GPL-3.0 attribution retained. */
 package com.metrolist.android.ui.components
 
 import com.metrolist.android.ui.player.CanvasCache
@@ -28,7 +29,7 @@ internal fun canvasPlaybackSources(
     val originalUrl =
         resource
             ?.let {
-                if (it.hasSabrVideo) "metrolist://sabr-video/${it.videoId}" else it.videoUrl
+                if (it.hasSabrVideo) "sonora://sabr-video/${it.videoId}" else it.videoUrl
             }?.takeUnless { CanvasCache.isCachedUrl(it) || it.isBlank() }
     // Prepared clips use a separate timeline and cache key from full-video streams.
     val recovery = originalUrl?.let { CanvasPlaybackSource(it, null, liveClips) }

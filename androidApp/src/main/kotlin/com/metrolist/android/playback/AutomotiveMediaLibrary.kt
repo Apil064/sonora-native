@@ -1,3 +1,4 @@
+/* Modified by SONORA contributors (2026); upstream copyright and GPL-3.0 attribution retained. */
 package com.metrolist.android.playback
 
 import android.content.Context
@@ -2277,7 +2278,7 @@ internal class AutomotiveMediaLibrary(
         return MediaItem
             .Builder()
             .setMediaId(mediaId)
-            .setUri("metrolist://${song.id}")
+            .setUri("sonora://${song.id}")
             .setTag(song)
             .setCustomCacheKey(song.id)
             .setMediaMetadata(

@@ -1,3 +1,4 @@
+/* Modified by SONORA contributors (2026); upstream copyright and GPL-3.0 attribution retained. */
 package com.metrolist.desktop.auth
 
 import com.metrolist.desktop.utils.AppLogger
@@ -78,7 +79,7 @@ internal fun linuxDiscordLauncher(
         return null
     }
     val wrapper = File(executable.parentFile, "Metrolist")
-    return if (preferredLauncher == null && executable.name == "Metrolist.bin" && wrapper.canExecute()) wrapper else executable
+    return if (preferredLauncher == null && executable.name == "SONORA.bin" && wrapper.canExecute()) wrapper else executable
 }
 
 internal fun linuxDiscordDesktopEntry(

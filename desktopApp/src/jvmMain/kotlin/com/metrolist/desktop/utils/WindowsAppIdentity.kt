@@ -1,3 +1,4 @@
+/* Modified by SONORA contributors (2026); upstream copyright and GPL-3.0 attribution retained. */
 package com.metrolist.desktop.utils
 
 import com.metrolist.shared.utils.OsUtil
@@ -37,10 +38,12 @@ internal object WindowsAppIdentity {
                     .info()
                     .command()
                     .orElse(null)
-            registerWindowsUriHandler(launcher?.let(::File), displayName) { key, name, value ->
+            val writeString = { key: String, name: String, value: String ->
                 Advapi32Util.registryCreateKey(WinReg.HKEY_CURRENT_USER, key)
                 Advapi32Util.registrySetStringValue(WinReg.HKEY_CURRENT_USER, key, name, value)
             }
+            registerWindowsUriHandler(launcher?.let(::File), displayName, "sonora", writeString)
+            registerWindowsUriHandler(launcher?.let(::File), displayName, "metrolist", writeString)
         }.onFailure { AppLogger.warning("WindowsAppIdentity", "Unable to register Windows URI handler", it) }
     }
 }
@@ -51,7 +54,7 @@ internal fun resolveWindowsIdentityIcon(resources: File): File? =
 internal fun registerWindowsUriHandler(
     launcher: File?,
     displayName: String,
-    scheme: String = "metrolist",
+    scheme: String,
     writeString: (key: String, name: String, value: String) -> Unit,
 ): Boolean {
     if (launcher == null || !launcher.isAbsolute || !launcher.isFile || !launcher.extension.equals("exe", ignoreCase = true) ||

@@ -1,3 +1,4 @@
+/* Modified by SONORA contributors (2026); upstream copyright and GPL-3.0 attribution retained. */
 package com.metrolist.android.ui.components
 
 import android.content.Context
@@ -198,7 +199,7 @@ fun AnimatedCoverVideo(
                                     factory = factory,
                                     uri =
                                         if (playbackResource.hasSabrVideo) {
-                                            "metrolist://sabr-video/${playbackResource.videoId}"
+                                            "sonora://sabr-video/${playbackResource.videoId}"
                                         } else {
                                             checkNotNull(
                                                 playbackResource.videoUrl,

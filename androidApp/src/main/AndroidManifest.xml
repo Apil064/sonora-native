@@ -216,6 +216,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="vnd.youtube" />
                 <data android:scheme="vnd.youtube.launch" />
+                <data android:scheme="sonora" />
                 <data android:scheme="metrolist" />
             </intent-filter>
 

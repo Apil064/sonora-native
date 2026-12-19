@@ -38,8 +38,8 @@ def archive(directory, destination):
 
 
 def validate_windows(image):
-    if not (image / 'Metrolist.exe').is_file():
-        raise ValueError('Windows native image has no Metrolist.exe launcher')
+    if not (image / 'SONORA.exe').is_file():
+        raise ValueError('Windows native image has no SONORA.exe launcher')
     for path in image.rglob('*'):
         if path.suffix.lower() not in ('.exe', '.dll'):
             continue
@@ -54,9 +54,9 @@ def validate_windows(image):
 
 
 def validate_posix(image, target, launcher=None):
-    launcher = launcher or image / 'Metrolist'
+    launcher = launcher or image / 'SONORA'
     if not launcher.is_file():
-        raise ValueError('Native image has no Metrolist launcher')
+        raise ValueError('Native image has no SONORA launcher')
     binaries = []
     for path in sorted(image.rglob('*')):
         if not path.is_file():
@@ -139,12 +139,12 @@ def package(image, target, destination, version, graal=None):
         (app / 'lib').mkdir(parents=True)
         shutil.copytree(image, app / 'lib/native')
         (app / 'bin').mkdir()
-        shutil.copy2(Path(__file__).with_name('linux-launcher.sh'), app / 'bin/Metrolist')
-        (app / 'bin/Metrolist').chmod(0o755)
+        shutil.copy2(Path(__file__).with_name('linux-launcher.sh'), app / 'bin/SONORA')
+        (app / 'bin/SONORA').chmod(0o755)
         shutil.copy2(ROOT / 'scripts/linux-appimage-apprun.sh', app / 'AppRun')
         (app / 'AppRun').chmod(0o755)
-        (app / 'Metrolist.desktop').write_text('[Desktop Entry]\nType=Application\nName=Metrolist\nExec=Metrolist %u\nIcon=Metrolist\nStartupWMClass=Metrolist\nComment=Metrolist music client\nCategories=AudioVideo;Player;\nTerminal=false\nMimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;\n')
-        shutil.copy2(ROOT / 'desktopApp/src/desktopMain/resources/logo.png', app / 'Metrolist.png')
+        (app / 'SONORA.desktop').write_text('[Desktop Entry]\nType=Application\nName=SONORA\nExec=SONORA %u\nIcon=SONORA\nStartupWMClass=SONORA\nComment=SONORA music client\nCategories=AudioVideo;Player;\nTerminal=false\nMimeType=x-scheme-handler/sonora;x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;\n')
+        shutil.copy2(ROOT / 'desktopApp/src/desktopMain/resources/logo.png', app / 'SONORA.png')
         (app / 'resources').symlink_to('lib/native/resources', target_is_directory=True)
         output = destination / (name + '.AppImage')
         subprocess.run(['bash', str(ROOT / 'scripts/build_appimage.sh'), '--native-appdir', str(app.resolve()), str(output.resolve())], check=True)
@@ -158,42 +158,42 @@ def package(image, target, destination, version, graal=None):
             digest = hashlib.file_digest(stream, 'sha256').hexdigest()
         if digest != checksum.read_text().strip():
             raise ValueError('Windows login helper checksum mismatch')
-        (image / 'install-manifest.json').write_text(json.dumps({'schema':1,'appId':'com.metrolist.desktop','version':version,'platform':'windows','architecture':'x86_64','launcher':'Metrolist.exe'},indent=2)+'\n')
+        (image / 'install-manifest.json').write_text(json.dumps({'schema':1,'appId':'app.sonora.desktop','version':version,'platform':'windows','architecture':'x86_64','launcher':'SONORA.exe'},indent=2)+'\n')
         output = destination / (name + '.zip')
         archive(image, output)
     elif target == 'macos-arm64':
         if graal is None:
             raise ValueError('macOS packaging requires --graalvm or GRAALVM_HOME')
         root = destination / name
-        app = root / 'Metrolist.app/Contents'
+        app = root / 'SONORA.app/Contents'
         if root.exists():
             shutil.rmtree(root)
         shutil.copytree(image, app / 'MacOS', ignore=shutil.ignore_patterns('resources'))
         shutil.copytree(image / 'resources', app / 'Resources')
         shutil.copy2(ROOT / 'desktopApp/src/desktopMain/resources/logo.icns', app / 'Resources/logo.icns')
         copy_macos_jdk(graal, app / 'MacOS', app / 'Resources')
-        binaries = validate_posix(app, target, app / 'MacOS/Metrolist')
+        binaries = validate_posix(app, target, app / 'MacOS/SONORA')
         for path in (app / 'MacOS').rglob('*'):
             if path.is_file() and path not in binaries:
                 raise ValueError(f'Non-Mach-O file in Contents/MacOS: {path.relative_to(app)}')
-        macos_rpath(app / 'MacOS/Metrolist')
+        macos_rpath(app / 'MacOS/SONORA')
         with (app / 'Info.plist').open('wb') as stream:
             plistlib.dump({
-                'CFBundleExecutable': 'Metrolist',
-                'CFBundleIdentifier': 'com.metrolist.desktop',
-                'CFBundleName': 'Metrolist',
-                'CFBundleDisplayName': 'Metrolist',
+                'CFBundleExecutable': 'SONORA',
+                'CFBundleIdentifier': 'app.sonora.desktop',
+                'CFBundleName': 'SONORA',
+                'CFBundleDisplayName': 'SONORA',
                 'CFBundlePackageType': 'APPL',
                 'CFBundleShortVersionString': version.split('-')[0],
                 'CFBundleVersion': version.split('-')[0],
                 'CFBundleIconFile': 'logo.icns',
                 'NSHighResolutionCapable': True,
                 'LSMinimumSystemVersion': macos_minimum_version(binaries),
-                'CFBundleURLTypes': [{'CFBundleURLName': 'Metrolist URL', 'CFBundleURLSchemes': ['metrolist', 'metrolist-auth']}],
-                'NSLocalNetworkUsageDescription': 'Metrolist uses the local network to find and control casting devices.',
+                'CFBundleURLTypes': [{'CFBundleURLName': 'SONORA URL', 'CFBundleURLSchemes': ['sonora', 'metrolist', 'metrolist-auth']}],
+                'NSLocalNetworkUsageDescription': 'SONORA uses the local network to find and control casting devices.',
                 'NSBonjourServices': ['_fcast._tcp', '_googlecast._tcp'],
             }, stream)
-        for path in sorted(binaries, key=lambda path: (path == app / 'MacOS/Metrolist', -len(path.parts), str(path))):
+        for path in sorted(binaries, key=lambda path: (path == app / 'MacOS/SONORA', -len(path.parts), str(path))):
             subprocess.run(['codesign', '--force', '--sign', '-', str(path)], check=True)
         subprocess.run(['codesign', '--force', '--sign', '-', str(app.parent)], check=True)
         subprocess.run(['codesign', '--verify', '--deep', '--strict', str(app.parent)], check=True)

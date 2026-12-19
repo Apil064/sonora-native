@@ -1,3 +1,4 @@
+/* Modified by SONORA contributors (2026); upstream copyright and GPL-3.0 attribution retained. */
 package com.metrolist.android.playback
 
 import android.app.AppOpsManager
@@ -4344,8 +4345,8 @@ private fun buildAudioMediaSource(
         }
     val mediaUri =
         when {
-            captured != null -> "metrolist://captured/${resource.videoId}"
-            resource.isSabr -> "metrolist://sabr/${resource.videoId}"
+            captured != null -> "sonora://captured/${resource.videoId}"
+            resource.isSabr -> "sonora://sabr/${resource.videoId}"
             else -> resource.url
         }
     val audioFactory =
@@ -4385,7 +4386,7 @@ internal fun buildVideoMediaSource(
             deferStart = cacheDataSource != null,
             initialPositionMs = initialPositionMs,
         ) ?: return null
-    val videoUri = if (resource.hasSabrVideo) "metrolist://sabr-video/${resource.videoId}" else resource.videoUrl ?: return null
+    val videoUri = if (resource.hasSabrVideo) "sonora://sabr-video/${resource.videoId}" else resource.videoUrl ?: return null
     val mimeType = resource.videoMimeType ?: resource.mimeType.takeIf { resource.videoUrl == resource.url }
     return buildStreamingMediaSource(cacheDataSource?.invoke(factory) ?: factory, videoUri, mimeType)
 }

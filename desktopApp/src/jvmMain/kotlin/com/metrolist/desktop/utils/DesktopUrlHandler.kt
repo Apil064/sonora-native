@@ -1,6 +1,7 @@
 /**
  * Metrolist Project (C) 2026
  * Licensed under GPL-3.0 | See git history for contributors
+ * Modified by SONORA contributors (2026); upstream copyright and GPL-3.0 attribution retained.
  */
 
 package com.metrolist.desktop.utils
@@ -92,8 +93,8 @@ object DesktopUrlHandler {
                 .trim()
         if (trimmed.isEmpty()) return null
 
-        if (trimmed.startsWith("metrolist://", ignoreCase = true)) {
-            val afterScheme = trimmed.substring("metrolist://".length)
+        if (trimmed.startsWith("sonora://", ignoreCase = true) || trimmed.startsWith("metrolist://", ignoreCase = true)) {
+            val afterScheme = trimmed.substringAfter("://")
             if (afterScheme.startsWith("open?url=", ignoreCase = true)) {
                 val encoded = afterScheme.substring("open?url=".length)
                 val decoded = runCatching { URLDecoder.decode(encoded, StandardCharsets.UTF_8) }.getOrDefault(encoded)

@@ -1,6 +1,7 @@
 /**
  * Metrolist Project (C) 2026
  * Licensed under GPL-3.0 | See git history for contributors
+ * Modified by SONORA contributors (2026); upstream copyright and GPL-3.0 attribution retained.
  */
 
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -33,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.about
 import com.metrolist.shared.generated.resources.brand_discord
-import com.metrolist.shared.generated.resources.brand_github
 import com.metrolist.shared.generated.resources.brand_telegram
 import com.metrolist.shared.generated.resources.credits_android_designer
 import com.metrolist.shared.generated.resources.credits_android_developer
@@ -45,6 +45,7 @@ import com.metrolist.shared.generated.resources.credits_desktop_developer
 import com.metrolist.shared.generated.resources.credits_desktop_lead
 import com.metrolist.shared.generated.resources.credits_leads_section
 import com.metrolist.shared.generated.resources.credits_license_desc
+import com.metrolist.shared.generated.resources.brand_metrolist_source
 import com.metrolist.shared.generated.resources.credits_license_name
 import com.metrolist.shared.generated.resources.credits_lyrics_ui_services
 import com.metrolist.shared.generated.resources.credits_macos_developer
@@ -84,7 +85,7 @@ fun rememberAboutScreenText(): AboutScreenText =
         wearOsDesignerRole = sharedStringResource(Res.string.credits_wearos_designer),
         discord = sharedStringResource(Res.string.brand_discord),
         telegram = sharedStringResource(Res.string.brand_telegram),
-        github = sharedStringResource(Res.string.brand_github),
+        github = sharedStringResource(Res.string.brand_metrolist_source),
         license = sharedStringResource(Res.string.credits_license_name),
         licenseDescription = sharedStringResource(Res.string.credits_license_desc),
     )

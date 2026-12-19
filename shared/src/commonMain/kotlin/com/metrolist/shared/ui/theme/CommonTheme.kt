@@ -1,6 +1,7 @@
 /*
  * Metrolist Project (C) 2026
  * Licensed under GPL-3.0 | See git history for contributors
+ * Modified by SONORA contributors (2026); upstream copyright and GPL-3.0 attribution retained.
  */
 
 @file:Suppress("FunctionName")
@@ -40,7 +41,7 @@ import com.metrolist.shared.utils.artworkColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-val DefaultThemeColor = Color(0xFF6750A4)
+val DefaultThemeColor = Color(0xFFE77B3E)
 
 val LocalPlayerDarkThemeColorScheme = staticCompositionLocalOf<ColorScheme?> { null }
 

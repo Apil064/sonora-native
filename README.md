@@ -1,7 +1,7 @@
 <div style="display: flex; gap: 1rem;">
-  <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />
+  <img src="fastlane/metadata/android/en-US/images/icon.png" alt="SONORA app icon" width="200" height="200" />
   <div>
-      <h1>Metrolist</h1>
+      <h1>SONORA</h1>
       <h3>A Material Design YouTube Music client for Android, iOS and desktop</h3>
       <div style="display: flex; gap: 1rem;">
         <a href="https://github.com/MetrolistGroup/Metrolist/releases"><img src="https://img.shields.io/github/v/release/MetrolistGroup/Metrolist?style=for-the-badge&labelColor=0d1117" alt="Latest release" /></a>
@@ -10,6 +10,8 @@
       </div>
   </div>
 </div>
+
+<p><strong>SONORA is an independent personal-use fork based on <a href="https://github.com/MetrolistGroup/Metrolist">Metrolist</a>.</strong> It is not affiliated with or endorsed by the Metrolist developers. SONORA retains the upstream GPL-3.0 license and attribution. The release and download links on this page refer to upstream Metrolist; this fork has no SONORA release channel configured.</p>
 
 <br>
 

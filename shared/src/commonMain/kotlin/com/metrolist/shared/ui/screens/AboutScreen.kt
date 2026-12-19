@@ -1,6 +1,7 @@
 /**
  * Metrolist Project (C) 2026
  * Licensed under GPL-3.0 | See git history for contributors
+ * Modified by SONORA contributors (2026); upstream copyright and GPL-3.0 attribution retained.
  */
 
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -76,6 +77,7 @@ import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.about_play_favorite_song
 import com.metrolist.shared.generated.resources.app_name
+import com.metrolist.shared.generated.resources.credits_upstream_notice
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.build_type_debug
 import com.metrolist.shared.generated.resources.build_type_release
@@ -230,6 +232,14 @@ fun AboutScreen(
                 isDebug = isDebug,
                 colorScheme = colorScheme,
                 onLogoClick = ::handleLogoClick,
+            )
+
+            Text(
+                text = stringResource(Res.string.credits_upstream_notice),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
             )
 
             CommunitySection(
