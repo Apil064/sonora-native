@@ -1,20 +1,8 @@
 name: SONORA Android Debug APK
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - '.github/actions/prepare-ci-gradle/**'
-      - '.github/workflows/build-sonora-android-debug.yml'
-      - 'androidApp/**'
-      - 'build.gradle.kts'
-      - 'gradle/**'
-      - 'gradle.properties'
-      - 'opusDecoder/**'
-      - 'settings.gradle.kts'
-      - 'shared/**'
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - '.github/actions/prepare-ci-gradle/**'
       - '.github/workflows/build-sonora-android-debug.yml'
@@ -62,11 +50,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          yes | sdkmanager --sdk_root="$ANDROID_HOME" --install \
+          sdkmanager --sdk_root="$ANDROID_HOME" --licenses < <(yes)
+          sdkmanager --sdk_root="$ANDROID_HOME" --install \
             "platform-tools" \
             "platforms;android-37.2" \
             "ndk;30.0.16248370" \
-            "cmake;4.1.2"
+            "cmake;4.1.2" < <(yes)
 
       - name: Assemble standard debug APK
         shell: bash
